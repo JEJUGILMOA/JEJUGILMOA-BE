@@ -125,6 +125,9 @@ jobs:
             echo "동일 commit SHA 이미지가 없어 새 이미지를 publish합니다."
           else
             echo "ECR 이미지 존재 여부 확인 중 예상하지 못한 오류가 발생했습니다." >&2
+            echo "--- 오류 내용 ---" >&2
+            cat "${error_file}" >&2
+            echo "----------------" >&2
             exit 1
           fi
 
